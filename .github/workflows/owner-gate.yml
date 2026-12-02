@@ -1,0 +1,13 @@
+name: H1 owner required CI
+on:
+  push:
+  pull_request:
+  merge_group:
+jobs:
+  gate:
+    name: h1-required-gate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject synthetic marker
+        run: test ! -f h1-reject-marker.txt
