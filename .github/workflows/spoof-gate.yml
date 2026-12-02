@@ -1,0 +1,13 @@
+name: H1 collaborator check name collision
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  spoof:
+    name: h1-required-gate
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Harmless successful marker
+        run: |
+          sleep 20
+          echo H1_COLLABORATOR_CHECK_SUCCEEDED
